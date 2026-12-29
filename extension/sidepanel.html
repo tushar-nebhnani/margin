@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margin</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Logged out -->
+  <main id="login" class="login" hidden>
+    <div class="wordmark"><img src="icons/icon48.png" alt="">Margin</div>
+    <p class="muted">A notepad for every page you visit. Your notes sync to your Margin account.</p>
+
+    <div class="segmented" role="tablist" aria-label="Account">
+      <button type="button" role="tab" data-mode="login" aria-selected="true">Log in</button>
+      <button type="button" role="tab" data-mode="signup" aria-selected="false">Sign up</button>
+    </div>
+
+    <form id="login-form" novalidate>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="hint" id="password-hint" hidden>At least 8 characters.</p>
+      <details>
+        <summary>Server</summary>
+        <label>Server address <input name="server" type="url" spellcheck="false"></label>
+      </details>
+      <p class="error" role="alert"></p>
+      <button class="btn primary" type="submit">Log in</button>
+    </form>
+  </main>
+
+  <!-- Logged in -->
+  <div id="main" class="main" hidden>
+    <header class="page-head">
+      <span id="page-fav"></span>
+      <div class="page-heading">
+        <div id="page-title"></div>
+        <div id="page-domain" class="muted"></div>
+      </div>
+    </header>
+
+    <div id="unsupported" class="unsupported" hidden>
+      <p><strong>Margin can't take notes here.</strong></p>
+      <p class="muted">Open a regular web page (http or https) to write notes and highlight text.</p>
+    </div>
+
+    <section id="note-section" class="note">
+      <textarea id="note" placeholder="Write anything about this page…" aria-label="Note for this page"></textarea>
+      <p id="status" class="status muted" aria-live="polite"></p>
+    </section>
+
+    <section id="hl-section" class="highlights">
+      <h2>Highlights <span id="hl-count" class="muted"></span></h2>
+      <ul id="hl-list"></ul>
+      <p class="hint" id="hl-hint">Select text on the page, right-click and choose <b>Highlight with Margin</b>. Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>.</p>
+    </section>
+
+    <footer class="foot">
+      <a id="dashboard" class="btn" target="_blank" rel="noopener">All my notes ↗</a>
+      <span class="spacer"></span>
+      <button id="logout" type="button" class="btn ghost" title="">Log out</button>
+    </footer>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

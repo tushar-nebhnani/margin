@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margin — your page notes</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="auth" class="auth" hidden>
+    <div class="auth-card">
+      <div class="wordmark"><img src="/icon.png" alt="">Margin</div>
+      <p class="tagline">Every note and highlight you've made on the web, in one place.</p>
+
+      <div class="segmented" role="tablist" aria-label="Account">
+        <button type="button" role="tab" data-mode="login" aria-selected="true">Log in</button>
+        <button type="button" role="tab" data-mode="signup" aria-selected="false">Sign up</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="hint" id="password-hint" hidden>At least 8 characters.</p>
+        <p class="form-error" role="alert"></p>
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="wordmark"><img src="/icon.png" alt="">Margin</div>
+      <label class="search">
+        <span class="visually-hidden">Search</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3a5.5 5.5 0 1 0 3.4 9.83l3.63 3.64a.75.75 0 1 0 1.06-1.06l-3.64-3.63A5.5 5.5 0 0 0 8.5 3Zm-4 5.5a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z"/></svg>
+        <input id="search" type="search" placeholder="Search notes, highlights and pages" autocomplete="off">
+      </label>
+      <div class="account">
+        <span id="user-email"></span>
+        <button id="logout" class="btn ghost" type="button">Log out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" aria-label="Sites">
+        <h2>Sites</h2>
+        <ul id="domains"></ul>
+      </nav>
+      <section class="content">
+        <div class="content-head">
+          <h1 id="view-title">All notes</h1>
+          <span id="count" class="muted"></span>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty" hidden></div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="editor">
+      <header class="editor-head">
+        <span class="editor-fav"></span>
+        <div class="editor-heading">
+          <a id="editor-title" target="_blank" rel="noopener noreferrer"></a>
+          <div class="editor-url muted"></div>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L8.94 10l-4.72 4.72a.75.75 0 1 0 1.06 1.06L10 11.06l4.72 4.72a.75.75 0 1 0 1.06-1.06L11.06 10l4.72-4.72a.75.75 0 0 0-1.06-1.06L10 8.94 5.28 4.22Z"/></svg>
+        </button>
+      </header>
+
+      <label class="section-label" for="editor-note">Note</label>
+      <textarea id="editor-note" placeholder="Write anything about this page"></textarea>
+      <p class="editor-status muted" aria-live="polite"></p>
+
+      <section class="editor-hls">
+        <h3 class="section-label">Highlights</h3>
+        <ul></ul>
+      </section>
+
+      <footer class="editor-foot">
+        <button type="button" class="btn danger-ghost" id="delete-page">Delete page notes</button>
+        <button type="button" class="btn primary" data-close>Done</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
