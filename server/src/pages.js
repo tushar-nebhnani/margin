@@ -84,6 +84,12 @@ export const pagesRouter = Router();
 
 pagesRouter.get('/me', (req, res) => res.json({ user: req.user }));
 
+// Delete the account and everything in it.
+pagesRouter.delete('/me', async (req, res) => {
+  await query('DELETE FROM users WHERE id = $1', [req.user.id]);
+  res.json({ ok: true });
+});
+
 // Every page with notes or highlights, newest first.
 pagesRouter.get('/pages', async (req, res) => {
   const rows = await query('SELECT * FROM pages WHERE user_id = $1 ORDER BY updated_at DESC', [req.user.id]);

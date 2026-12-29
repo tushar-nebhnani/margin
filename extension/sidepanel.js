@@ -136,6 +136,10 @@ async function loadTab(tab) {
   noteEl.disabled = true;
   renderHighlights();
   setStatus('Loading…');
+  // The free hosted server sleeps when idle and takes up to a minute to wake.
+  const slow = setTimeout(() => {
+    if (seq === loadSeq && noteEl.disabled) setStatus('Waking up the server… this can take up to a minute.');
+  }, 4000);
   try {
     const { page: found } = await api(`/pages/lookup?url=${encodeURIComponent(current.url)}`);
     if (seq !== loadSeq) return;
@@ -147,6 +151,7 @@ async function loadTab(tab) {
     if (seq !== loadSeq) return;
     setStatus(err.message, true);
   } finally {
+    clearTimeout(slow);
     if (seq === loadSeq) noteEl.disabled = false;
   }
 }

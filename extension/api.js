@@ -1,6 +1,7 @@
 // Shared by the background service worker and the side panel.
 
-export const DEFAULT_SERVER = 'http://localhost:4000';
+// The hosted Margin server. Use http://localhost:4000 when running server/ yourself.
+export const DEFAULT_SERVER = 'https://margin-notes-gup5.onrender.com';
 
 export async function getAuth() {
   const { token = null, email = null, server = DEFAULT_SERVER } = await chrome.storage.local.get([
